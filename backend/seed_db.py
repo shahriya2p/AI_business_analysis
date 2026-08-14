@@ -70,7 +70,7 @@ async def seed_data():
             ],
             modules=[
                 {"module_name": "Ingestion", "purpose": "Connects to email server"},
-                {"module_name": "NLP Parser", "purpose": "Extracts entities via OpenAI"},
+                {"module_name": "NLP Parser", "purpose": "Extracts entities via Gemini"},
                 {"module_name": "Review UI", "purpose": "Frontend for agents"}
             ],
             features=[

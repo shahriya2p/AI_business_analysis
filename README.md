@@ -6,8 +6,8 @@ This project is a full-stack web application designed to intake scattered, messy
 
 1. **Client Input Ingestion**: Supports uploading and processing multiple file types:
    - **Text & Documents**: `.txt`, `.pdf`, `.docx`
-   - **Audio**: `.mp3`, `.wav`, `.m4a` (Processed via OpenAI Whisper for transcription)
-   - **Images**: `.png`, `.jpg`, `.jpeg` (Processed via OpenAI Vision for UI/workflow analysis)
+   - **Audio**: `.mp3`, `.wav`, `.m4a` (Processed via Google Gemini for transcription)
+   - **Images**: `.png`, `.jpg`, `.jpeg` (Processed via Google Gemini for UI/workflow analysis)
 2. **Business Discovery AI**: Aggregates all processed inputs and uses structured AI to generate a comprehensive business analysis (identifying goals, pain points, requirements, and missing info).
 3. **Solution Design AI**: Takes the business analysis and architects a practical software solution, defining User Roles, System Modules, Key Features (with priority mapping), Screens, and an End-to-End Workflow.
 4. **Interactive POC (Order Management)**: A working feature that simulates taking natural-language customer messages, extracting structured order data (items, quantities, delivery dates) via AI, and managing the order lifecycle in a database.
@@ -16,7 +16,7 @@ This project is a full-stack web application designed to intake scattered, messy
 - **Frontend**: Next.js, React, Tailwind CSS, Lucide Icons
 - **Backend**: FastAPI (Python), SQLAlchemy (Async), Uvicorn
 - **Database**: MySQL (Async integration)
-- **AI Integration**: OpenAI API (`gpt-4o`, `whisper-1`, Structured Outputs via Pydantic)
+- **AI Integration**: Google Gemini API (`gemini-1.5-pro`, Structured Outputs via Pydantic)
 
 ## Prerequisites
 - Node.js & npm
@@ -38,10 +38,10 @@ pip install -r requirements.txt
 ```
 
 **Configure Environment Variables**:
-Rename `backend/.env.example` to `backend/.env` and add your OpenAI API Key:
+Rename `backend/.env.example` to `backend/.env` and add your Gemini API Key:
 ```env
 DATABASE_URL=mysql+aiomysql://root:password@localhost:3310/ai_business_discovery
-OPENAI_API_KEY=your_actual_api_key_here
+GEMINI_API_KEY=your_actual_api_key_here
 ```
 
 **Run Database Migrations**:
@@ -76,5 +76,5 @@ Navigate to `http://localhost:3000` in your browser.
 ## Architectural Decisions
 
 1. **Separation of Concerns**: Kept the UI strictly decoupled from the AI processing logic. FastAPI was chosen for the backend due to its native support for async operations, which is crucial for long-running AI API calls and database operations.
-2. **Structured Outputs**: Instead of relying on prompt engineering to parse JSON strings, the backend utilizes OpenAI's `beta.chat.completions.parse` in conjunction with Pydantic models. This guarantees that the AI responses for the Business Analysis and Solution Design perfectly match the database schemas, eliminating parsing errors.
+2. **Structured Outputs**: Instead of relying on prompt engineering to parse JSON strings, the backend utilizes Gemini's structured outputs in conjunction with Pydantic models. This guarantees that the AI responses for the Business Analysis and Solution Design perfectly match the database schemas, eliminating parsing errors.
 3. **Decoupled Input Processing**: Audio and image files are processed asynchronously on a per-file basis rather than holding up the entire project flow. This allows the user to upload massive audio files, wait for transcription, and only run the full Business Discovery once all pieces are ready.
